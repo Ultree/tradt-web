@@ -60,6 +60,7 @@ if (copyBtn) {
 // 5. 全屏图片灯箱（支持点击放大、左右切换、Esc 关闭）
 const GALLERY_SHOTS = [
   { src: "./assets/screenshots/shot-stock-ai.png", caption: "个股看盘 · 策略买卖点、持仓成本线、MACD 副图与五档盘口" },
+  { src: "./assets/screenshots/shot-ai-analysis.png", caption: "AI 投研分析 · 多模型并发会诊、大盘指数卡片与吸金行业可视化" },
   { src: "./assets/screenshots/shot-hot.png", caption: "今日热点 · 7×24 财经热词词云、4 条爆火原因拆解与基本面驱动事件" },
   { src: "./assets/screenshots/shot-radar.png", caption: "资金雷达 · 1/3/5/10 日行业主力净流入与净流出轮动排行" },
   { src: "./assets/screenshots/shot-broad.png?v=2", caption: "宽基观测 · 16 只核心宽基 ETF 资金流向与护盘共振监控" },
