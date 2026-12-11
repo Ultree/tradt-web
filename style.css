@@ -95,6 +95,7 @@ body {
   align-items: center;
   gap: 10px;
   text-decoration: none;
+  min-width: 116px;
 }
 
 .brand-icon {
@@ -125,7 +126,7 @@ body {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-left: 32px;
+  margin-left: 16px;
   margin-right: auto;
 }
 
@@ -981,8 +982,14 @@ body {
 .footer-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 32px;
   font-size: 13px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 116px;
 }
 
 .footer-right {
