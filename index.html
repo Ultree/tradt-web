@@ -73,7 +73,7 @@
           <span>零订阅费</span>
         </div>
 
-        <!-- 真实感交互式终端预览窗 -->
+        <!-- 实机高清交互式终端预览窗（5 大核心看板切换 + 点击放大） -->
         <div id="preview" class="preview-shell">
           <div class="preview-topbar">
             <div class="traffic-lights">
@@ -82,209 +82,95 @@
               <span class="tl green"></span>
             </div>
             <div class="preview-tabs" role="tablist">
-              <button class="preview-tab active" data-panel="stock">个股看盘 &amp; 多模型 AI 会诊</button>
-              <button class="preview-tab" data-panel="hot">今日热点词云 &amp; 与我相关</button>
-              <button class="preview-tab" data-panel="radar">资金雷达 &amp; 宽基观测</button>
+              <button class="preview-tab active" data-panel="stock">个股看盘 &amp; 策略</button>
+              <button class="preview-tab" data-panel="hot">今日热点词云</button>
+              <button class="preview-tab" data-panel="radar">资金雷达</button>
+              <button class="preview-tab" data-panel="broad">宽基观测</button>
+              <button class="preview-tab" data-panel="global">全球股市</button>
             </div>
-            <div class="preview-domain">tradt.cc</div>
+            <div class="preview-domain">点击图片查看大图 ↗</div>
           </div>
 
-          <div class="preview-stage">
-            <!-- 预览 1：个股看盘 + AI 多模型会诊 -->
+          <div class="preview-stage preview-stage-img">
             <div class="preview-panel active" data-panel="stock">
-              <div class="mock-terminal">
-                <div class="mock-sidebar">
-                  <div class="mock-brand">Tradt<span>.</span></div>
-                  <div class="mock-search">搜索 A股 / 港股 / 美股...</div>
-                  <div class="mock-sync">↻ 刷新行情/信号</div>
-                  <div class="mock-mkt-tabs">
-                    <span class="active">全部</span><span>A股</span><span>港股</span><span>美股</span>
-                  </div>
-                  <div class="mock-stock active">
-                    <div><strong>天孚通信</strong> <small>300394</small></div>
-                    <div class="up"><strong>138.55</strong> <small>+3.42%</small></div>
-                  </div>
-                  <div class="mock-stock">
-                    <div><strong>兆易创新</strong> <small>603986</small></div>
-                    <div class="up"><strong>237.32</strong> <small>+5.18%</small></div>
-                  </div>
-                  <div class="mock-stock">
-                    <div><strong>小米集团-W</strong> <small>01810</small></div>
-                    <div class="up"><strong>HK$26.80</strong> <small>+2.15%</small></div>
-                  </div>
-                  <div class="mock-stock">
-                    <div><strong>英伟达</strong> <small>NVDA</small></div>
-                    <div class="up"><strong>$142.60</strong> <small>+2.86%</small></div>
-                  </div>
-                </div>
-
-                <div class="mock-center">
-                  <div class="mock-topnav">
-                    <span class="active">个股看盘</span><span>资金雷达</span><span>宽基观测</span><span>全球股市</span><span>今日热点</span>
-                  </div>
-                  <div class="mock-quote-bar">
-                    <div>
-                      <strong class="mq-name">天孚通信</strong> <span class="mq-code">300394</span>
-                      <span class="mq-badge bull">右侧多头趋势</span>
-                    </div>
-                    <div class="up mq-price">138.55 <small>+3.42%</small></div>
-                  </div>
-                  <!-- 矢量模拟 K 线 + 买卖点 -->
-                  <div class="mock-chart-box">
-                    <svg viewBox="0 0 520 190" class="mock-kline-svg" preserveAspectRatio="none">
-                      <defs>
-                        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22" />
-                          <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <line x1="0" y1="45" x2="520" y2="45" stroke="rgba(148,163,184,0.1)" />
-                      <line x1="0" y1="95" x2="520" y2="95" stroke="rgba(148,163,184,0.1)" />
-                      <line x1="0" y1="145" x2="520" y2="145" stroke="rgba(148,163,184,0.1)" />
-                      <!-- 20日生命线 -->
-                      <path d="M 10 155 Q 110 148 190 125 T 360 88 T 510 56" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3" />
-                      <!-- 价格走势 -->
-                      <path d="M 10 150 L 55 158 L 95 142 L 140 130 L 185 112 L 235 120 L 280 94 L 330 78 L 380 86 L 430 58 L 475 44 L 510 38" fill="none" stroke="#60a5fa" stroke-width="2.4" />
-                      <path d="M 10 150 L 55 158 L 95 142 L 140 130 L 185 112 L 235 120 L 280 94 L 330 78 L 380 86 L 430 58 L 475 44 L 510 38 L 510 190 L 10 190 Z" fill="url(#areaGrad)" />
-                      <!-- 策略买点标注 -->
-                      <circle cx="185" cy="112" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
-                      <rect x="155" y="88" width="60" height="18" rx="4" fill="rgba(239,68,68,0.9)" />
-                      <text x="185" y="100" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">右侧建仓</text>
-                      <circle cx="430" cy="58" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
-                      <rect x="398" y="34" width="64" height="18" rx="4" fill="rgba(245,158,11,0.92)" />
-                      <text x="430" y="46" text-anchor="middle" fill="#0b0f17" font-size="10" font-weight="700">回踩加仓</text>
-                    </svg>
-                  </div>
-                  <div class="mock-bottom-tabs">
-                    <span class="active">盘面诊断</span><span>资金流向</span><span>策略信号</span><span>我的策略</span><span>弹窗预警</span><span>最新资讯</span>
-                  </div>
-                </div>
-
-                <div class="mock-ai-drawer">
-                  <div class="mock-ai-head">
-                    <span>✦ AI 投研分析</span>
-                    <span class="mock-badge-blue">2 模型会诊</span>
-                  </div>
-                  <div class="mock-consensus">
-                    <div class="mc-row"><span>多模型共识</span><span class="up">偏多 2 · 观望 0</span></div>
-                    <div class="mc-pills">
-                      <span class="mc-pill active">全部对比</span>
-                      <span class="mc-pill"><i class="dot-red"></i>DeepSeek 偏多</span>
-                      <span class="mc-pill"><i class="dot-red"></i>Gemini 偏多</span>
-                    </div>
-                  </div>
-                  <div class="mock-ai-card">
-                    <div class="mac-head"><strong>✦ DeepSeek</strong> <span class="tag-bull">偏多</span></div>
-                    <p>右侧多头趋势稳固，站稳 20 日生命线，5 日主力持续净流入，回踩均线防守有效。</p>
-                  </div>
-                  <div class="mock-ai-card">
-                    <div class="mac-head"><strong>✦ Gemini 3.5</strong> <span class="tag-bull">偏多</span></div>
-                    <p>量价结构健康，乖离率处于安全区间，建议以生命线作为核心防守底线，不盲目追高。</p>
-                  </div>
-                </div>
-              </div>
+              <img src="./assets/screenshots/shot-stock-ai.png" alt="Tradt 个股看盘、策略买卖点、MACD 与五档盘口实机界面" class="shot-hero-img" data-lightbox="0" />
             </div>
-
-            <!-- 预览 2：今日热点词云 & 爆火拆解 -->
             <div class="preview-panel" data-panel="hot">
-              <div class="mock-hot-layout">
-                <div class="mock-hot-left">
-                  <div class="mh-title">市场热点词云（7×24 财经快讯 + 资金共振）</div>
-                  <div class="mock-cloud">
-                    <span class="wc bull lg active">半导体 <small>96</small></span>
-                    <span class="wc bull md">AI算力 <small>91</small></span>
-                    <span class="wc bull md">光模块/CPO <small>88</small></span>
-                    <span class="wc neutral sm">存储芯片 <small>82</small></span>
-                    <span class="wc bull sm">人形机器人 <small>79</small></span>
-                    <span class="wc neutral sm">美联储/宏观 <small>74</small></span>
-                    <span class="wc bear sm">原油能源 <small>66</small></span>
-                    <span class="wc neutral sm">港股互联网 <small>63</small></span>
-                  </div>
-                  <div class="mh-sub-bar">
-                    <span>支持切换：<strong>与我相关</strong>（自动匹配你的持仓与自选，标注影响「偏高 / 一般」）</span>
-                  </div>
-                </div>
-                <div class="mock-hot-right">
-                  <div class="mh-detail-head">
-                    <strong>半导体</strong>
-                    <span class="pill-amber">18 条快讯 · 7 条偏高影响</span>
-                  </div>
-                  <div class="mh-reasons">
-                    <div class="mh-rcard bull">
-                      <small>1. 涨价/产能 · 利好</small>
-                      <strong>存储合约价连续上调</strong>
-                      <p>上游晶圆与存储大厂稼动率回升，AI 服务器拉动高端存储需求。</p>
-                    </div>
-                    <div class="mh-rcard bull">
-                      <small>2. 政策/宏观 · 利好</small>
-                      <strong>国产替代资本开支提速</strong>
-                      <p>先进制程与设备环节订单景气度延续，核心龙头业绩预告超预期。</p>
-                    </div>
-                  </div>
-                  <div class="mh-event bull">
-                    <div class="me-meta">
-                      <span class="pill-amber">影响：偏高</span>
-                      <span class="tag-bull">利好</span>
-                      <span>关联：兆易创新 (自选) · 英伟达 (自选)</span>
-                    </div>
-                    <p>行业龙头上调下一季度 AI 芯片与先进封装产能指引，产业链景气度持续验证。</p>
-                  </div>
-                </div>
-              </div>
+              <img src="./assets/screenshots/shot-hot.png" alt="Tradt 今日热点词云、4条爆火原因与关联个股实机界面" class="shot-hero-img" data-lightbox="1" loading="lazy" />
             </div>
-
-            <!-- 预览 3：资金雷达 & 宽基观测 -->
             <div class="preview-panel" data-panel="radar">
-              <div class="mock-radar-grid">
-                <div class="mr-card">
-                  <div class="mh-title">行业资金雷达（今日 / 3日 / 5日 / 10日切换）</div>
-                  <div class="mr-bars">
-                    <div class="mr-bar-row">
-                      <span>半导体</span>
-                      <div class="mr-track"><div class="mr-fill up" style="width:92%"></div></div>
-                      <strong class="up">+48.6亿</strong>
-                    </div>
-                    <div class="mr-bar-row">
-                      <span>通信设备</span>
-                      <div class="mr-track"><div class="mr-fill up" style="width:78%"></div></div>
-                      <strong class="up">+35.2亿</strong>
-                    </div>
-                    <div class="mr-bar-row">
-                      <span>消费电子</span>
-                      <div class="mr-track"><div class="mr-fill up" style="width:61%"></div></div>
-                      <strong class="up">+22.4亿</strong>
-                    </div>
-                    <div class="mr-bar-row">
-                      <span>银行</span>
-                      <div class="mr-track"><div class="mr-fill down" style="width:48%"></div></div>
-                      <strong class="down">-16.8亿</strong>
-                    </div>
-                  </div>
-                </div>
-                <div class="mr-card">
-                  <div class="mh-title">宽基观测（16 只核心宽基 ETF 资金共振）</div>
-                  <div class="mr-kpis">
-                    <div class="mr-kpi">
-                      <small>同步净流入共振</small>
-                      <strong class="up">12 / 16 只</strong>
-                    </div>
-                    <div class="mr-kpi">
-                      <small>近 5 日合计净流入</small>
-                      <strong class="up">+186.4亿</strong>
-                    </div>
-                    <div class="mr-kpi">
-                      <small>全球核心指数</small>
-                      <strong style="color:#93c5fd;">20 大市场实时监控</strong>
-                    </div>
-                    <div class="mr-kpi">
-                      <small>原生桌面预警</small>
-                      <strong style="color:#fbbf24;">无打扰磨砂弹窗</strong>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <img src="./assets/screenshots/shot-radar.png" alt="Tradt 行业资金雷达主力净流入流出实机界面" class="shot-hero-img" data-lightbox="2" loading="lazy" />
+            </div>
+            <div class="preview-panel" data-panel="broad">
+              <img src="./assets/screenshots/shot-broad.png" alt="Tradt 16只核心宽基ETF共振观测实机界面" class="shot-hero-img" data-lightbox="3" loading="lazy" />
+            </div>
+            <div class="preview-panel" data-panel="global">
+              <img src="./assets/screenshots/shot-global.png" alt="Tradt 全球股市20大核心指数实时监控实机界面" class="shot-hero-img" data-lightbox="4" loading="lazy" />
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实机界面多图画廊 -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">SCREENSHOTS</span>
+          <h2>5 大核心看板 · 实机界面一览</h2>
+          <p>每一张均为 macOS 实机运行截图，点击任意图片可全屏放大查看细节。</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-wide" data-lightbox="0">
+            <div class="gallery-img-wrap">
+              <img src="./assets/screenshots/shot-stock-ai.png" alt="个股看盘与多策略买卖点标注" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>个股看盘 · 策略买卖点 &amp; 五档盘口</strong>
+              <span>A股/港股/美股同屏切换，K 线自动标注右侧建仓/低吸/清仓信号、持仓成本线与支撑压力位，联动 MACD 副图与五档盘口。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-lightbox="1">
+            <div class="gallery-img-wrap">
+              <img src="./assets/screenshots/shot-hot.png" alt="今日热点词云与爆火原因拆解" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>今日热点词云 · 4 条爆火原因拆解</strong>
+              <span>实时聚合 7×24 财经快讯与资金热度生成词云，点击热词自动提炼 4 条核心逻辑、关联个股表与基本面驱动事件。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-lightbox="2">
+            <div class="gallery-img-wrap">
+              <img src="./assets/screenshots/shot-radar.png" alt="资金雷达行业板块轮动追踪" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>资金雷达 · 1/3/5/10 日板块轮动</strong>
+              <span>直观对比全市场主力净流入 TOP 15 与净流出 TOP 12 行业，一眼识别持续吸金主线与领涨龙头。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-lightbox="3">
+            <div class="gallery-img-wrap">
+              <img src="./assets/screenshots/shot-broad.png" alt="16只核心宽基ETF资金共振观测" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>宽基观测 · 16 只核心宽基 ETF 共振</strong>
+              <span>追踪沪深300、上证50、中证500、中证1000、科创50 等 16 只核心宽基近 20 日资金流向与同步护盘共振。</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-card" data-lightbox="4">
+            <div class="gallery-img-wrap">
+              <img src="./assets/screenshots/shot-global.png" alt="全球股市20大核心指数实时监控" loading="lazy" />
+            </div>
+            <figcaption>
+              <strong>全球股市 · 20 大市场核心指数</strong>
+              <span>覆盖中国/港股、美洲（含费城半导体 SOX）、亚太、欧洲核心指数，盘前盘后随时掌握外盘风向。</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -478,6 +364,17 @@
       免责声明：Tradt 展示的行情数据、资金流向、策略信号、热点拆解及 AI 分析结果均基于公开信息生成，仅作辅助看盘与复盘参考，不构成任何投资建议。市场有风险，投资需谨慎。
     </div>
   </footer>
+
+  <!-- 全屏图片灯箱 -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lbClose" class="lb-btn lb-close" aria-label="关闭">×</button>
+    <button id="lbPrev" class="lb-btn lb-prev" aria-label="上一张">‹</button>
+    <div class="lb-body">
+      <img id="lbImg" src="" alt="" />
+      <div id="lbCaption" class="lb-caption"></div>
+    </div>
+    <button id="lbNext" class="lb-btn lb-next" aria-label="下一张">›</button>
+  </div>
 
   <script src="./main.js"></script>
 </body>

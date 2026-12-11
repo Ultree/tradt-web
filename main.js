@@ -55,3 +55,52 @@ if (copyBtn) {
     }
   } catch (_) {}
 })();
+
+
+// 5. 全屏图片灯箱（支持点击放大、左右切换、Esc 关闭）
+const GALLERY_SHOTS = [
+  { src: "./assets/screenshots/shot-stock-ai.png", caption: "个股看盘 · 策略买卖点、持仓成本线、MACD 副图与五档盘口" },
+  { src: "./assets/screenshots/shot-hot.png", caption: "今日热点 · 7×24 财经热词词云、4 条爆火原因拆解与基本面驱动事件" },
+  { src: "./assets/screenshots/shot-radar.png", caption: "资金雷达 · 1/3/5/10 日行业主力净流入与净流出轮动排行" },
+  { src: "./assets/screenshots/shot-broad.png", caption: "宽基观测 · 16 只核心宽基 ETF 资金流向与护盘共振监控" },
+  { src: "./assets/screenshots/shot-global.png", caption: "全球股市 · 中国/港股、美洲、亚太、欧洲 20 大核心指数实时监控" },
+];
+
+let lbIndex = 0;
+const lbEl = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbCaption = document.getElementById("lbCaption");
+
+function openLightbox(idx) {
+  lbIndex = (idx + GALLERY_SHOTS.length) % GALLERY_SHOTS.length;
+  const item = GALLERY_SHOTS[lbIndex];
+  if (!lbEl || !item) return;
+  lbImg.src = item.src;
+  lbImg.alt = item.caption;
+  lbCaption.textContent = `${lbIndex + 1} / ${GALLERY_SHOTS.length} · ${item.caption}`;
+  lbEl.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  if (!lbEl) return;
+  lbEl.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-lightbox]").forEach((el) => {
+  el.addEventListener("click", () => openLightbox(Number(el.dataset.lightbox || 0)));
+});
+
+document.getElementById("lbClose")?.addEventListener("click", closeLightbox);
+document.getElementById("lbPrev")?.addEventListener("click", () => openLightbox(lbIndex - 1));
+document.getElementById("lbNext")?.addEventListener("click", () => openLightbox(lbIndex + 1));
+lbEl?.addEventListener("click", (e) => {
+  if (e.target === lbEl) closeLightbox();
+});
+document.addEventListener("keydown", (e) => {
+  if (!lbEl || lbEl.classList.contains("hidden")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
+  if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
+});
