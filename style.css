@@ -675,7 +675,7 @@ body {
 
 /* 通用区块 */
 .section {
-  padding: 84px 0;
+  padding: 100px 0;
 }
 
 .section-alt {
@@ -1175,7 +1175,7 @@ body {
 .showcase-list {
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 112px;
 }
 
 .showcase-row {
