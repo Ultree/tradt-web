@@ -9,7 +9,7 @@
   <meta property="og:description" content="A股 / 港股 / 美股实时行情 · 多模型 AI 会诊 · 今日热点词云 · 100% 本地隐私" />
   <meta property="og:url" content="https://tradt.cc" />
   <link rel="icon" type="image/jpeg" href="./assets/tradt-icon.jpg" />
-  <link rel="stylesheet" href="./style.css?v=2" />
+  <link rel="stylesheet" href="./style.css?v=3" />
 </head>
 <body>
   <!-- 背景环境光 -->
@@ -119,75 +119,216 @@
       </div>
     </section>
 
-    <!-- 实机界面多图画廊 -->
+    <!-- 左右交替 · 核心功能聚焦展示（Linear 风格精绘局部 UI 效果图） -->
     <section id="gallery" class="section section-alt">
       <div class="container">
         <div class="section-head">
-          <span class="section-eyebrow">SCREENSHOTS</span>
-          <h2>6 大核心界面 · 实机一览</h2>
-          <p>每一张均为 macOS 实机运行截图，点击任意图片可全屏放大查看细节。</p>
+          <span class="section-eyebrow">WORKFLOW</span>
+          <h2>把复杂的看盘决策，拆解成 4 个直觉瞬间</h2>
+          <p>每个模块只呈现真正影响决策的关键信号，告别杂乱信息过载。</p>
         </div>
 
-        <div class="gallery-grid">
-          <figure class="gallery-card" data-lightbox="0">
-            <div class="gallery-img-wrap">
-              <img src="./assets/screenshots/shot-stock-ai.png" alt="个股看盘与多策略买卖点标注" loading="lazy" />
+        <div class="showcase-list">
+          <!-- 专题 1：左文右图 · 多模型 AI 投研委员会 -->
+          <div class="showcase-row">
+            <div class="sc-copy">
+              <span class="sc-tag blue">AI COMMITTEE</span>
+              <h3>多模型并发会诊，<br />一眼看清共识与分歧</h3>
+              <p>不再只听单一模型的一面之词。把同一份实时盘面、资金流与持仓数据同时发给多个大模型，几秒内给出并行观点与多空共识。</p>
+              <ul class="sc-points">
+                <li>支持 DeepSeek、Gemini 3.5、Kimi、通义千问、OpenAI 与本地 Ollama</li>
+                <li>大盘分析、持仓体检、诊当前股三套独立专题，切股自动刷新</li>
+                <li>未配置 API Key 时内置免费本地四维规则研判兜底</li>
+              </ul>
             </div>
-            <figcaption>
-              <strong>个股看盘 · 策略买卖点 &amp; 五档盘口</strong>
-              <span>A股/港股/美股同屏切换，K 线自动标注右侧建仓/低吸/清仓信号、持仓成本线与支撑压力位，联动 MACD 副图与五档盘口。</span>
-            </figcaption>
-          </figure>
 
-          <figure class="gallery-card" data-lightbox="1">
-            <div class="gallery-img-wrap">
-              <img src="./assets/screenshots/shot-ai-analysis.png" alt="多模型 AI 投研分析与会诊共识" loading="lazy" />
+            <div class="sc-visual glow-v-blue">
+              <div class="sc-card-stack">
+                <div class="sc-ai-consensus">
+                  <div class="sc-ai-chead">
+                    <span>✦ 多模型会诊共识</span>
+                    <span class="up">偏多 2 · 观望 0 · 偏空 0</span>
+                  </div>
+                  <div class="sc-ai-pills">
+                    <span class="sc-pill active">全部对比</span>
+                    <span class="sc-pill"><i class="sdot red"></i>DeepSeek 偏多</span>
+                    <span class="sc-pill"><i class="sdot red"></i>Gemini 3.5 偏多</span>
+                  </div>
+                </div>
+                <div class="sc-ai-cards-2">
+                  <div class="sc-mini-card bull-edge">
+                    <div class="smc-head">
+                      <strong>✦ DeepSeek</strong>
+                      <span class="tag-bull">偏多 · 1.1s</span>
+                    </div>
+                    <p>站稳 20 日生命线且 5 日主力净流入，右侧多头结构完好，缩量回踩均线可作为防守参考。</p>
+                  </div>
+                  <div class="sc-mini-card bull-edge">
+                    <div class="smc-head">
+                      <strong>✦ Gemini 3.5</strong>
+                      <span class="tag-bull">偏多 · 1.8s</span>
+                    </div>
+                    <p>乖离率处于安全区间，量价配合健康，建议以生命线作为核心止损底线，切忌情绪化追高。</p>
+                  </div>
+                </div>
+                <div class="sc-vendor-strip">
+                  <span>DeepSeek</span><span>Gemini 3.5</span><span>Kimi</span><span>通义千问</span><span>Ollama</span>
+                </div>
+              </div>
             </div>
-            <figcaption>
-              <strong>AI 投研分析 · 多模型并发会诊</strong>
-              <span>支持 DeepSeek / Gemini / Kimi / 通义千问 / Ollama 并行会诊，顶部自带大盘指数、吸金行业与共识对比条，并支持自由追问。</span>
-            </figcaption>
-          </figure>
+          </div>
 
-          <figure class="gallery-card" data-lightbox="2">
-            <div class="gallery-img-wrap">
-              <img src="./assets/screenshots/shot-hot.png" alt="今日热点词云与爆火原因拆解" loading="lazy" />
+          <!-- 专题 2：左图右文 · 今日热点词云 & 与我相关 -->
+          <div class="showcase-row reverse">
+            <div class="sc-visual glow-v-red">
+              <div class="sc-card-stack">
+                <div class="sc-cloud-box">
+                  <span class="sc-w neutral sm">存储芯片 82</span>
+                  <span class="sc-w bull lg active">AI算力 97</span>
+                  <span class="sc-w bull md">半导体 91</span>
+                  <span class="sc-w bull md">光模块/CPO 88</span>
+                  <span class="sc-w neutral sm">人形机器人 79</span>
+                  <span class="sc-w bear sm">原油能源 64</span>
+                </div>
+                <div class="sc-mini-card bull-edge">
+                  <div class="smc-head">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span class="pill-amber">影响：偏高</span>
+                      <span class="tag-bull">利好</span>
+                    </div>
+                    <span class="muted" style="font-size:11px;">与我相关 · 产业链催化</span>
+                  </div>
+                  <strong class="sc-ev-title">头部云厂商上调 AI 算力与高速光互连资本开支指引</strong>
+                  <div class="sc-stock-pills">
+                    <span class="sc-st pos">天孚通信 · 持仓</span>
+                    <span class="sc-st">英伟达 · 自选</span>
+                    <span class="sc-st">兆易创新 · 自选</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <figcaption>
-              <strong>今日热点词云 · 4 条爆火原因拆解</strong>
-              <span>实时聚合 7×24 财经快讯与资金热度生成词云，点击热词自动提炼 4 条核心逻辑、关联个股表与基本面驱动事件。</span>
-            </figcaption>
-          </figure>
 
-          <figure class="gallery-card" data-lightbox="3">
-            <div class="gallery-img-wrap">
-              <img src="./assets/screenshots/shot-radar.png" alt="资金雷达行业板块轮动追踪" loading="lazy" />
+            <div class="sc-copy">
+              <span class="sc-tag red">HOT TOPICS</span>
+              <h3>热点词云拆解主线，<br />只把「与我相关」推给你</h3>
+              <p>实时聚合 7×24 全球财经快讯与资金热度，点击任意热词自动提炼 4 条爆火原因与关联个股表，过滤盘中水文噪音。</p>
+              <ul class="sc-points">
+                <li>支持今日 / 近 3 日 / 近 7 日热词词云与 TOP 10 热度追踪</li>
+                <li>「与我相关」自动匹配你的持仓、自选与上下游产业链催化</li>
+                <li>每条驱动事件清晰标注「影响：偏高 / 一般」与「利好 / 利空」</li>
+              </ul>
             </div>
-            <figcaption>
-              <strong>资金雷达 · 1/3/5/10 日板块轮动</strong>
-              <span>直观对比全市场主力净流入 TOP 15 与净流出 TOP 12 行业，一眼识别持续吸金主线与领涨龙头。</span>
-            </figcaption>
-          </figure>
+          </div>
 
-          <figure class="gallery-card" data-lightbox="4">
-            <div class="gallery-img-wrap">
-              <img src="./assets/screenshots/shot-broad.png?v=2" alt="16只核心宽基ETF资金共振观测" loading="lazy" />
+          <!-- 专题 3：左文右图 · 策略买卖点 & 原生 Mac 弹窗 -->
+          <div class="showcase-row">
+            <div class="sc-copy">
+              <span class="sc-tag amber">SIGNALS &amp; ALERTS</span>
+              <h3>策略买卖点直标 K 线，<br />触发即弹原生 Mac 通知</h3>
+              <p>用规则和纪律代替情绪盯盘。内置右侧趋势、双均线、超跌模板，更支持直接粘贴 Python 策略代码在 K 线上回测并标注信号。</p>
+              <ul class="sc-points">
+                <li>K 线自动叠加持仓成本线、20 日生命线与 60 期支撑/压力位</li>
+                <li>一键调用仓位 &amp; 盈亏比计算器，下单前算清最大风险</li>
+                <li>原生磨砂玻璃桌面横幅提醒，切到别的软件也不漏关键价格</li>
+              </ul>
             </div>
-            <figcaption>
-              <strong>宽基观测 · 16 只核心宽基 ETF 共振</strong>
-              <span>追踪沪深300、上证50、中证500、中证1000、科创50 等 16 只核心宽基近 20 日资金流向与同步护盘共振。</span>
-            </figcaption>
-          </figure>
 
-          <figure class="gallery-card" data-lightbox="5">
-            <div class="gallery-img-wrap">
-              <img src="./assets/screenshots/shot-global.png?v=2" alt="全球股市20大核心指数实时监控" loading="lazy" />
+            <div class="sc-visual glow-v-amber">
+              <div class="sc-kline-stage">
+                <!-- 悬浮在右上角的 1:1 macOS 原生磨砂通知卡片 -->
+                <div class="sc-mac-banner">
+                  <img src="./assets/tradt-icon.jpg" alt="Tradt" class="sc-mb-icon" />
+                  <div class="sc-mb-text">
+                    <div class="sc-mb-top"><strong>Tradt</strong><span>现在</span></div>
+                    <div class="sc-mb-sub">天孚通信 · 触发右侧建仓信号</div>
+                    <div class="sc-mb-body">放量站稳 20 日生命线，MACD 红柱多头确认</div>
+                  </div>
+                </div>
+
+                <svg viewBox="0 0 460 190" class="sc-svg-chart" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="scLineArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.24" />
+                      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="0" y1="55" x2="460" y2="55" stroke="rgba(148,163,184,0.08)" />
+                  <line x1="0" y1="105" x2="460" y2="105" stroke="rgba(148,163,184,0.08)" />
+                  <line x1="0" y1="155" x2="460" y2="155" stroke="rgba(148,163,184,0.08)" />
+                  <!-- 生命线 -->
+                  <path d="M 10 162 Q 110 154 195 128 T 355 96 T 450 68" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" />
+                  <!-- 价格折线 -->
+                  <path d="M 10 158 L 55 164 L 98 148 L 142 136 L 185 114 L 235 124 L 285 96 L 335 84 L 385 90 L 422 60 L 450 48" fill="none" stroke="#60a5fa" stroke-width="2.5" />
+                  <path d="M 10 158 L 55 164 L 98 148 L 142 136 L 185 114 L 235 124 L 285 96 L 335 84 L 385 90 L 422 60 L 450 48 L 450 190 L 10 190 Z" fill="url(#scLineArea)" />
+                  <!-- 买点 1 -->
+                  <circle cx="185" cy="114" r="5.5" fill="#ef4444" stroke="#fff" stroke-width="1.6" />
+                  <rect x="150" y="88" width="70" height="20" rx="5" fill="#ef4444" />
+                  <text x="185" y="102" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="700">右侧建仓</text>
+                  <!-- 买点 2 -->
+                  <circle cx="385" cy="90" r="5.5" fill="#f59e0b" stroke="#fff" stroke-width="1.6" />
+                  <rect x="355" y="102" width="60" height="20" rx="5" fill="#f59e0b" />
+                  <text x="385" y="116" text-anchor="middle" fill="#070a12" font-size="10.5" font-weight="700">回踩低吸</text>
+                </svg>
+              </div>
             </div>
-            <figcaption>
-              <strong>全球股市 · 20 大市场核心指数</strong>
-              <span>覆盖中国/港股、美洲（含费城半导体 SOX）、亚太、欧洲核心指数，盘前盘后随时掌握外盘风向。</span>
-            </figcaption>
-          </figure>
+          </div>
+
+          <!-- 专题 4：左图右文 · 资金雷达 & 宽基共振 & 全球股市 -->
+          <div class="showcase-row reverse">
+            <div class="sc-visual glow-v-green">
+              <div class="sc-card-stack">
+                <div class="sc-radar-head">
+                  <strong>行业主力资金净流入</strong>
+                  <div class="sc-period-pills">
+                    <span class="active">今日</span><span>3日</span><span>5日</span><span>10日</span>
+                  </div>
+                </div>
+                <div class="sc-bars">
+                  <div class="sc-bar-item">
+                    <span>半导体</span>
+                    <div class="sc-track"><div class="sc-fill up" style="width:92%"></div></div>
+                    <strong class="up">+48.6亿</strong>
+                  </div>
+                  <div class="sc-bar-item">
+                    <span>通信设备</span>
+                    <div class="sc-track"><div class="sc-fill up" style="width:76%"></div></div>
+                    <strong class="up">+35.2亿</strong>
+                  </div>
+                  <div class="sc-bar-item">
+                    <span>消费电子</span>
+                    <div class="sc-track"><div class="sc-fill up" style="width:58%"></div></div>
+                    <strong class="up">+22.4亿</strong>
+                  </div>
+                  <div class="sc-bar-item">
+                    <span>电子元件</span>
+                    <div class="sc-track"><div class="sc-fill down" style="width:45%"></div></div>
+                    <strong class="down">-18.9亿</strong>
+                  </div>
+                </div>
+                <div class="sc-kpi-row">
+                  <div class="sc-kpi">
+                    <small>16 只宽基共振</small>
+                    <strong class="up">12 / 16 只净流入</strong>
+                  </div>
+                  <div class="sc-kpi">
+                    <small>跨市场全覆盖</small>
+                    <strong style="color:#93c5fd;">A股 · 港股 · 美股 · 全球</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sc-copy">
+              <span class="sc-tag green">MARKET RADAR</span>
+              <h3>资金轮动、宽基共振与<br />全球 20 大指数一手掌握</h3>
+              <p>先看大盘水位和资金主线，再选个股。从行业 1/3/5/10 日资金轮动，到 16 只核心宽基 ETF 护盘共振，再到美股费城半导体与亚太欧洲指数，全视角把控节奏。</p>
+              <ul class="sc-points">
+                <li>个股支持 30 日资金流向图（港美股自动启用 CMF 量价资金模型）</li>
+                <li>16 只核心宽基 ETF 近 20 日资金柱图与累计曲线实时观测</li>
+                <li>点击任意行业龙头、宽基 ETF 或 A 股指数一键跳转 K 线</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </section>
