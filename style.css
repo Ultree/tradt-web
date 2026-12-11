@@ -282,7 +282,7 @@ body {
 
 /* 交互式终端预览窗 */
 .preview-shell {
-  margin-top: 48px;
+  margin-top: 76px;
   background: rgba(14, 20, 34, 0.92);
   border: 1px solid rgba(96, 165, 250, 0.24);
   border-radius: 16px;
