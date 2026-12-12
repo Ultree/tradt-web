@@ -50,8 +50,14 @@ if (copyBtn) {
     if (data.download_url && !data.download_url.includes("YOUR_USERNAME")) {
       const heroDl = document.getElementById("heroDownloadBtn");
       const navDl = document.getElementById("navDownloadBtn");
-      if (heroDl) heroDl.href = data.download_url;
-      if (navDl) navDl.href = data.download_url;
+      if (heroDl) {
+        heroDl.href = data.download_url;
+        heroDl.setAttribute("download", "");
+      }
+      if (navDl) {
+        navDl.href = data.download_url;
+        navDl.setAttribute("download", "");
+      }
     }
   } catch (_) {}
 })();
