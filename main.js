@@ -48,19 +48,59 @@ if (copyBtn) {
     if (heroVer) heroVer.textContent = `Tradt ${ver} · 原生 macOS 桌面应用 · 免费开源接口`;
     if (btnTag) btnTag.textContent = ver;
     if (data.download_url && !data.download_url.includes("YOUR_USERNAME")) {
-      const heroDl = document.getElementById("heroDownloadBtn");
-      const navDl = document.getElementById("navDownloadBtn");
-      if (heroDl) {
-        heroDl.href = data.download_url;
-        heroDl.setAttribute("download", "");
-      }
-      if (navDl) {
-        navDl.href = data.download_url;
-        navDl.setAttribute("download", "");
-      }
+      document.querySelectorAll('[data-dl-arch="arm64"]').forEach((el) => {
+        el.href = data.download_url;
+        el.setAttribute("download", "");
+      });
+    }
+    if (data.download_url_intel) {
+      document.querySelectorAll('[data-dl-arch="intel"]').forEach((el) => {
+        el.href = data.download_url_intel;
+        el.setAttribute("download", "");
+      });
     }
   } catch (_) {}
 })();
+
+// 4.5 下载版本下拉菜单（Apple Silicon / Intel 双架构选择）
+const downloadDropdowns = document.querySelectorAll("[data-download-dropdown]");
+
+function closeAllDownloadMenus() {
+  downloadDropdowns.forEach((dd) => {
+    dd.classList.remove("open");
+    const trigger = dd.querySelector(".download-trigger");
+    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  });
+}
+
+downloadDropdowns.forEach((dd) => {
+  const trigger = dd.querySelector(".download-trigger");
+  if (!trigger) return;
+  trigger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = !dd.classList.contains("open");
+    closeAllDownloadMenus();
+    if (willOpen) {
+      dd.classList.add("open");
+      trigger.setAttribute("aria-expanded", "true");
+    }
+  });
+  dd.querySelectorAll(".download-item").forEach((item) => {
+    item.addEventListener("click", () => {
+      setTimeout(closeAllDownloadMenus, 120);
+    });
+  });
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("[data-download-dropdown]")) {
+    closeAllDownloadMenus();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeAllDownloadMenus();
+});
 
 
 // 5. 全屏图片灯箱（支持点击放大、左右切换、Esc 关闭）

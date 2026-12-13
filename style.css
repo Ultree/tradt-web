@@ -207,6 +207,109 @@ body {
   font-weight: 600;
 }
 
+/* 下载下拉选择器（Apple Silicon / Intel） */
+.download-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dl-chevron {
+  transition: transform 0.18s ease;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.download-dropdown.open .dl-chevron {
+  transform: rotate(180deg);
+}
+
+.download-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 296px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(59, 130, 246, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+  z-index: 90;
+  text-align: left;
+}
+
+.download-dropdown-right .download-menu {
+  left: auto;
+  right: 0;
+  transform: translateY(-6px);
+}
+
+.download-dropdown.open .download-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.download-dropdown-right.open .download-menu {
+  transform: translateY(0);
+}
+
+.download-item {
+  display: block;
+  padding: 11px 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.download-item + .download-item {
+  margin-top: 4px;
+}
+
+.download-item:hover {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+.dl-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dl-item-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.dl-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+}
+
+.dl-item-sub {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
 /* Hero 首屏 */
 .hero {
   padding: 68px 0 40px;
